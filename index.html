@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V M FURNITURE | Balanced Showroom Vault</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Jost:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons Library -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Jost', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: '#DFBA73',
+                        royalBlack: '#0B0C0E',
+                        surfaceCard: '#131518',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body { overflow-x: hidden; scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #0B0C0E; }
+        ::-webkit-scrollbar-thumb { background: #DFBA73; border-radius: 2px; }
+    </style>
+</head>
+<body class="bg-royalBlack text-gray-100 font-sans antialiased">
+
+    <!-- TOP BAR -->
+    <div class="bg-gold text-royalBlack text-[10px] sm:text-[11px] font-bold tracking-widest uppercase py-2 text-center px-4">
+        ✨ PREMIUM ARCHITECTURAL DIRECTORY • BALANCED LAPTOP & MOBILE VIEWS
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-royalBlack/95 backdrop-blur-md border-b border-white/5 px-4 sm:px-8 lg:px-16 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-gold to-yellow-600 flex items-center justify-center text-royalBlack font-bold text-xl">VM</div>
+            <div>
+                <span class="font-serif font-bold text-base tracking-widest uppercase text-white block leading-none">V M</span>
+                <span class="text-[9px] text-gold tracking-widest uppercase font-light">Furniture Studio</span>
+            </div>
+        </div>
+        <div class="hidden md:flex space-x-8 text-xs font-medium tracking-widest uppercase text-gray-400">
+            <a href="#" class="text-white">Collection Vault</a>
+            <a href="#callback" class="hover:text-gold transition">Custom Blueprint</a>
+        </div>
+        <a href="#callback" class="bg-white/5 border border-white/10 text-gold text-xs font-bold tracking-widest uppercase px-5 py-2.5 hover:bg-gold hover:text-royalBlack transition duration-300">
+            VIP Consultation
+        </a>
+    </nav>
+
+    <!-- CONTENT WRAPPER -->
+    <main class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 py-8">
+        
+        <!-- TOP CONTROLS SECTION -->
+        <div class="border-b border-white/5 pb-6 mb-8 flex flex-col md:flex-row md:justify-between md:items-center gap-4">
+            <div>
+                <h1 class="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-wide">Grand Showroom Index</h1>
+                <p class="text-xs text-gray-400 mt-1">Found <span class="text-gold font-medium" id="product-count">0</span> matching masterpieces</p>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="relative w-full sm:w-64">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 text-xs">
+                        <i class="ph ph-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="search-input" oninput="filterProducts()" placeholder="Search Teak, Sofa, Luxury..." class="w-full bg-surfaceCard border border-white/10 rounded pl-9 pr-4 py-2 text-xs text-white focus:outline-none focus:border-gold">
+                </div>
+                <select id="sort-select" onchange="sortProducts()" class="bg-surfaceCard border border-white/10 rounded px-3 py-2 text-xs text-gray-300 focus:outline-none focus:border-gold cursor-pointer">
+                    <option value="default">Sorting Layout</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                </select>
+                <button onclick="toggleMobileFilters()" class="lg:hidden flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded text-xs text-gold">
+                    <i class="ph ph-sliders-horizontal"></i> <span>Filters</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- TWO MAIN COLUMN PANELS (LAPTOP RATIO ARCHITECTURE) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- SIDEBAR: Hidden on mobile floating, locked on desktop layout grid -->
+            <aside id="sidebar-filter" class="hidden lg:block lg:col-span-3 space-y-6 bg-surfaceCard/40 border border-white/5 p-6 rounded sticky top-28">
+                <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-gold flex items-center gap-2">
+                        <i class="ph ph-sliders-horizontal"></i> Filters Panel
+                    </h3>
+                    <button onclick="resetFilters()" class="text-[10px] uppercase tracking-wider text-gray-500 hover:text-white transition">Clear</button>
+                </div>
+
+                <!-- Architectural Zone Group -->
+                <div>
+                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-white mb-3">Zone Blueprint</h4>
+                    <div class="space-y-2 text-xs text-gray-400">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-white transition">
+                            <input type="checkbox" value="living" class="category-checkbox rounded bg-royalBlack border-white/10 text-gold focus:ring-0 w-4 h-4" onchange="filterProducts()">
+                            <span>Living Space</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-white transition">
+                            <input type="checkbox" value="bedroom" class="category-checkbox rounded bg-royalBlack border-white/10 text-gold focus:ring-0 w-4 h-4" onchange="filterProducts()">
+                            <span>Master Bedroom</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-white transition">
+                            <input type="checkbox" value="dining" class="category-checkbox rounded bg-royalBlack border-white/10 text-gold focus:ring-0 w-4 h-4" onchange="filterProducts()">
+                            <span>Dining Hall Setup</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Timber Materials -->
+                <div class="border-t border-white/5 pt-4">
+                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-white mb-3">Timber Quality</h4>
+                    <div class="space-y-2 text-xs text-gray-400">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-white transition">
+                            <input type="checkbox" value="Ghana Teak" class="material-checkbox rounded bg-royalBlack border-white/10 text-gold focus:ring-0 w-4 h-4" onchange="filterProducts()">
+                            <span>Grade-A Ghana Teak</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-white transition">
+                            <input type="checkbox" value="Walnut" class="material-checkbox rounded bg-royalBlack border-white/10 text-gold focus:ring-0 w-4 h-4" onchange="filterProducts()">
+                            <span>American Walnut Core</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Price Filters -->
+                <div class="border-t border-white/5 pt-4">
+                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-white mb-3">Budget Allocation</h4>
+                    <div class="space-y-2 text-xs text-gray-400">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-white transition">
+                            <input type="radio" name="price-range" value="all" checked class="price-radio text-gold focus:ring-0" onchange="filterProducts()">
+                            <span>All Price Ranges</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-white transition">
+                            <input type="radio" name="price-range" value="under-100k" class="price-radio text-gold focus:ring-0" onchange="filterProducts()">
+                            <span>Under ₹1,00,000</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-white transition">
+                            <input type="radio" name="price-range" value="above-100k" class="price-radio text-gold focus:ring-0" onchange="filterProducts()">
+                            <span>Above ₹1,00,000</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- PRODUCT DISPLAY CANVAS Grid: Balanced layout across all viewport monitors -->
+            <section class="col-span-1 lg:col-span-9">
+                <div id="empty-state" class="hidden text-center py-16 bg-surfaceCard rounded border border-white/5">
+                    <p class="text-xs text-gray-500">No blueprints matching criteria tags found.</p>
+                </div>
+
+                <!-- Adaptive Layout Matrix Grid (2 Columns on mobile, 3 Columns on laptops, 4 Columns on Ultra wides) -->
+                <div id="product-grid" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 lg:gap-5">
+                    <!-- Dynamic injection card blocks layout -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER CONTROLS MAP -->
+    <footer class="bg-surfaceCard text-center py-6 text-[10px] text-gray-600 tracking-widest mt-24 border-t border-white/5">
+        © 2026 V M FURNITURE STUDIO SYSTEMS. SCALED SYMMETRIC INTERFACE CONFIGURATION.
+    </footer>
+
+    <!-- RESPONSIVE SCRIPT LOGIC ENGINE -->
+    <script>
+        const DATASET = [
+            { id: 1, name: "Aura Curve Lounge Accent", category: "living", material: "Ghana Teak", price: 58000, img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&q=80&w=600", tag: "Hot Seller" },
+            { id: 2, name: "Nordic Modular Luxury Sofa", category: "living", material: "Walnut", price: 185000, img: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=600", tag: "Premium" },
+            { id: 3, name: "Imperial High-Back Throne", category: "living", material: "Ghana Teak", price: 64000, img: "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&q=80&w=600", tag: "New Layout" },
+            { id: 4, name: "Floating Walnut Frame Platform", category: "bedroom", material: "Walnut", price: 140000, img: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80&w=600", tag: "Ergonomic" },
+            { id: 5, name: "Calacatta Imperial Dining Unit", category: "dining", material: "Ghana Teak", price: 235000, img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&q=80&w=600", tag: "Architect Special" },
+            { id: 6, name: "Minimalist Scandinavian Console", category: "living", material: "Walnut", price: 42000, img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&q=80&w=600", tag: "Minimal" },
+            { id: 7, name: "Royal Heritage Canopy Bed", category: "bedroom", material: "Ghana Teak", price: 210000, img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&q=80&w=600", tag: "Classic Blueprint" },
+            { id: 8, name: "Sleek Velvet Dressing Studio", category: "bedroom", material: "Walnut", price: 78000, img: "https://images.unsplash.com/photo-1532372320978-9b4d7a92b24d?auto=format&fit=crop&q=80&w=600", tag: "Bespoke" }
+        ];
+
+        function renderProducts(items) {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            document.getElementById('product-count').innerText = items.length;
+            
+            grid.innerHTML = "";
+            if(items.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            items.forEach(p => {
+                grid.innerHTML += `
+                    <div class="group bg-surfaceCard p-2 lg:p-3 border border-white/5 hover:border-gold/30 transition-all flex flex-col justify-between rounded shadow-sm">
+                        <div>
+                            <!-- Aspect ratio configuration fixes standard laptop stretching bugs -->
+                            <div class="overflow-hidden bg-royalBlack aspect-[4/3] lg:aspect-[4/3] rounded relative mb-3">
+                                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                ${p.tag ? `<span class="absolute top-1.5 left-1.5 bg-gold text-royalBlack text-[8px] font-bold uppercase tracking-widest px-1.5 py-0.5">${p.tag}</span>` : ''}
+                            </div>
+                            <h4 class="font-serif text-xs lg:text-sm font-medium text-white truncate group-hover:text-gold transition">${p.name}</h4>
+                            <p class="text-[9px] lg:text-xs text-gray-500 mt-0.5 uppercase tracking-wider">${p.material}</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-3 pt-2 border-t border-white/5">
+                            <span class="text-xs lg:text-sm font-bold text-gold">₹${p.price.toLocaleString('en-IN')}</span>
+                            <button class="p-1 lg:p-1.5 bg-white/5 hover:bg-gold text-gray-400 hover:text-royalBlack text-xs transition">
+                                <i class="ph ph-arrow-up-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const cats = Array.from(document.querySelectorAll('.category-checkbox:checked')).map(c => c.value);
+            const mats = Array.from(document.querySelectorAll('.material-checkbox:checked')).map(m => m.value);
+            const range = document.querySelector('.price-radio:checked').value;
+
+            let filtered = DATASET.filter(p => {
+                const searchOk = p.name.toLowerCase().includes(query) || p.material.toLowerCase().includes(query);
+                const catOk = cats.length === 0 || cats.includes(p.category);
+                const matOk = mats.length === 0 || mats.includes(p.material);
+                
+                let priceOk = true;
+                if(range === "under-100k") priceOk = p.price < 100000;
+                if(range === "above-100k") priceOk = p.price >= 100000;
+
+                return searchOk && catOk && matOk && priceOk;
+            });
+            renderProducts(filtered);
+        }
+
+        function sortProducts() {
+            const val = document.getElementById('sort-select').value;
+            let current = [...DATASET];
+            if(val === "price-low") current.sort((a,b) => a.price - b.price);
+            if(val === "price-high") current.sort((a,b) => b.price - a.price);
+            renderProducts(current);
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = "";
+            document.querySelectorAll('.category-checkbox, .material-checkbox').forEach(c => c.checked = false);
+            document.querySelector('.price-radio[value="all"]').checked = true;
+            renderProducts(DATASET);
+        }
+
+        function toggleMobileFilters() {
+            const sidebar = document.getElementById('sidebar-filter');
+            if(sidebar.classList.contains('hidden')) {
+                sidebar.classList.remove('hidden', 'lg:block');
+                sidebar.classList.add('block', 'fixed', 'top-24', 'left-4', 'right-4', 'z-40', 'bg-[#111215]', 'border-gold/30', 'shadow-2xl');
+            } else {
+                sidebar.classList.add('hidden', 'lg:block');
+                sidebar.classList.remove('block', 'fixed', 'top-24', 'left-4', 'right-4', 'z-40', 'bg-[#111215]', 'border-gold/30');
+            }
+        }
+
+        window.onload = () => { renderProducts(DATASET); };
+    </script>
+</body>
+</html>
